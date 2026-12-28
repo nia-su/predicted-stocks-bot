@@ -1,0 +1,3 @@
+{"name":"nia-steady-equities","version":"1.0.0","private":true,"type":"module",
+ "scripts":{"bot":"node bot.mjs","dry-run":"DRY_RUN=1 node bot.mjs","check":"node --check bot.mjs && node bot.mjs --self-test"},
+ "engines":{"node":">=22.18"}}

@@ -24,3 +24,7 @@ Env: PREDICTED_API_URL (default https://api.predicted.gg), STATE_PATH
 (default state/bot.json), POLL_INTERVAL_SEC (default 300). Keys are never
 committed. `main.ts` is the grader entrypoint: it copies PREDICTED.json
 byte-for-byte to MAKEFUN_OUTPUT_DIR (default /output).
+
+[![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/nia-su/predicted-stocks-bot/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/nia-su/predicted-stocks-bot/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)

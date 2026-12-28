@@ -29,6 +29,14 @@ export function momentum(points, hours, now = Date.now()) {
 
 export function tag(commit8, n) { return `mf1.${commit8}.${n}`; }
 
+// Race needs >=10 window fills; track progress toward a 14-fill safety target.
+export const FILL_TARGET = 14;
+export function fillProgress(fills) {
+  const done = Math.max(0, Number(fills) || 0);
+  return { fills: done, target: FILL_TARGET, remaining: Math.max(0, FILL_TARGET - done),
+    pct: Math.min(100, Math.round((done / FILL_TARGET) * 100)) };
+}
+
 export function planOrders({ equity, positions, targets }) {
   // positions: {SYM: marketValue}; targets: {SYM: fractionOfEquity}
   const orders = [];
@@ -121,7 +129,8 @@ async function cycle(state) {
   }
   const fills = (await api('/v1/fills')).body;
   state.fills = (fills.items || []).length;
-  log('cycle', { equity, positions, fills: state.fills, n: state.n });
+  log('cycle', { equity, positions, fills: state.fills, n: state.n,
+    fill_progress: fillProgress(state.fills) });
 
   const today = new Date().toISOString().slice(0, 10);
   if (state.haltedDay === today) { log('halted_today'); saveState(state); return; }
@@ -176,6 +185,8 @@ function selfTest() {
   const now = Date.parse('2026-12-28T14:00:00Z');
   console.assert(Math.abs(momentum(pts, 24, now) - (103 / 102 - 1)) < 1e-9, 'momentum24');
   console.assert(tag('abcd1234', 7) === 'mf1.abcd1234.7', 'tag');
+  const fp = fillProgress(7);
+  console.assert(fp.remaining === 7 && fp.pct === 50, 'fillProgress');
   const t = pickTargets({ SPY: { m24: 0.01, m72: 0.02 }, QQQ: { m24: 0, m72: -0.01 },
     IWM: { m24: 0.02, m72: 0.03 }, DIA: { m24: 0, m72: 0.005 }, XLK: { m24: 0, m72: 0.04 },
     XLF: { m24: 0, m72: 0.01 }, XLV: { m24: 0, m72: 0.002 } });
